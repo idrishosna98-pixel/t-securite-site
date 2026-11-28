@@ -1,0 +1,8 @@
+# Identifiants et fichiers de déploiement local — ne jamais les envoyer dans ce dépôt
+deploy.env
+pw.txt
+ovh.curlrc
+askpass.cmd
+*.curlrc
+.DS_Store
+.claude/

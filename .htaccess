@@ -1,0 +1,20 @@
+# T-Sécurité — redirections canoniques et page 404
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTP → HTTPS (forme compatible OVH, sans boucle)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://t-securite.fr%{REQUEST_URI} [R=301,L]
+
+  # www.t-securite.fr → t-securite.fr (HTTPS)
+  RewriteCond %{HTTP_HOST} ^www\.t-securite\.fr$ [NC]
+  RewriteRule ^ https://t-securite.fr%{REQUEST_URI} [R=301,L]
+
+  # /index.html → /
+  RewriteRule ^index\.html$ https://t-securite.fr/ [R=301,L]
+</IfModule>
+
+AddDefaultCharset UTF-8

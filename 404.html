@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable — T-Sécurité</title>
+<meta name="description" content="La page demandée n'existe pas. Retournez à l'accueil de T-Sécurité ou demandez un devis gratuit.">
+<meta name="robots" content="noindex">
+<meta name="author" content="T-Sécurité">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-inner">
+
+<header id="site-header" class="is-solid">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="var(--color-primary)"/>
+        <path d="M32 10 L50 18 V30 C50 42 42.5 50.5 32 54 C21.5 50.5 14 42 14 30 V18 Z" fill="none" stroke="var(--color-accent)" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M24 31.5 L29.5 37 L41 24" fill="none" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>T-Sécurité</span>
+    </a>
+
+    <nav id="main-nav" class="main-nav">
+      <ul>
+        <li><a href="/#services" class="nav-link">Services</a></li>
+        <li><a href="/#pourquoi" class="nav-link">Atouts</a></li>
+        <li><a href="/#realisations" class="nav-link">Réalisations</a></li>
+        <li><a href="/#zone" class="nav-link">Zone</a></li>
+        <li><a href="/#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+33641892962" class="header-phone">06 41 89 29 62</a>
+      <a href="/#contact" class="btn btn-primary btn-sm">Demander un devis</a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="container page-404">
+    <span class="error-code">Erreur 404</span>
+    <h1>Cette page est introuvable.</h1>
+    <p class="section-intro">
+      Le lien est peut-être incorrect, ou la page a été déplacée.
+      Vous pouvez revenir à l'accueil ou me décrire directement votre projet pour un devis gratuit.
+    </p>
+    <div class="hero-cta">
+      <a href="/" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+      <a href="/#contact" class="btn btn-navy btn-lg">Demander un devis</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">T-Sécurité</span>
+      <p>Installateur domotique — alarme, vidéosurveillance intelligente, automatisation. Toulouse &amp; Haute-Garonne (31).</p>
+    </div>
+    <nav class="footer-nav" aria-label="Liens du site">
+      <a href="/#services">Services</a>
+      <a href="/#pourquoi">Atouts</a>
+      <a href="/#realisations">Réalisations</a>
+      <a href="/#zone">Zone</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="tel:+33641892962">06 41 89 29 62</a>
+      <a href="mailto:idrishosna98@gmail.com">idrishosna98@gmail.com</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; <span id="current-year"></span> T-Sécurité. Tous droits réservés.</p>
+    <nav class="footer-legal" aria-label="Informations légales">
+      <a href="/mentions-legales.html">Mentions légales</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
