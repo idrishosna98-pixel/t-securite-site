@@ -1,0 +1,87 @@
+name: Deploy to OVH
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# One upload at a time. A new run waits; it does not cut off a transfer in progress.
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload site to OVH
+    runs-on: ubuntu-latest
+    env:
+      REMOTE_DIR: www
+    steps:
+      - name: Require OVH secrets
+        env:
+          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+          OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          missing=0
+          if [ -z "$OVH_FTP_HOST" ]; then
+            echo "::error::Le secret OVH_FTP_HOST est vide. Ajoutez-le dans Settings > Secrets and variables > Actions."
+            missing=1
+          fi
+          if [ -z "$OVH_FTP_USER" ]; then
+            echo "::error::Le secret OVH_FTP_USER est vide. Ajoutez-le dans Settings > Secrets and variables > Actions."
+            missing=1
+          fi
+          if [ -z "$OVH_FTP_PASSWORD" ]; then
+            echo "::error::Le secret OVH_FTP_PASSWORD est vide. Ajoutez-le dans Settings > Secrets and variables > Actions."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "Déploiement interrompu : les secrets OVH_FTP_HOST, OVH_FTP_USER et OVH_FTP_PASSWORD sont tous requis."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload to OVH over explicit FTPS
+        env:
+          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          # Settings are applied before open, so the password is only sent after TLS.
+          # --delete is intentionally absent: remote files are never removed.
+          lftp --env-password -u "$OVH_FTP_USER" -p 21 <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:ssl-auth TLS
+          set ssl:verify-certificate yes
+          set net:max-retries 2
+          set net:timeout 30
+          set cmd:fail-exit yes
+          set cmd:move-background false
+          open --env-password -u "$OVH_FTP_USER" -p 21 "ftp://${OVH_FTP_HOST}"
+          mirror -R --verbose --parallel=4 \
+            --exclude-glob .git/ \
+            --exclude-glob .git/** \
+            --exclude-glob .github/ \
+            --exclude-glob .github/** \
+            --exclude-glob README.md \
+            --exclude-glob .gitignore \
+            --exclude-glob deploy.sh \
+            --exclude-glob deploy.env* \
+            --exclude-glob .claude/ \
+            --exclude-glob .claude/** \
+            --exclude-glob push/ \
+            --exclude-glob push/** \
+            . "$REMOTE_DIR"
+          quit
+          EOF
