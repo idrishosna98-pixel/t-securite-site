@@ -51,24 +51,31 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
-      - name: Upload to OVH over explicit FTPS
+      - name: Upload to OVH over SFTP
         env:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
           OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
         run: |
-          # Settings are applied before open, so the password is only sent after TLS.
-          # --delete is intentionally absent: remote files are never removed.
-          lftp --env-password -u "$OVH_FTP_USER" -p 21 <<EOF
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ftp:ssl-auth TLS
-          set ssl:verify-certificate yes
+          # Pin the server key before login. The password stays in LFTP_PASSWORD
+          # and is only sent inside SSH. --delete is intentionally absent.
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          if ! ssh-keyscan -p 22 "$OVH_FTP_HOST" >> "$HOME/.ssh/known_hosts"; then
+            echo "::error::ssh-keyscan a échoué sur le port 22. Déploiement SFTP interrompu."
+            exit 1
+          fi
+          if [ ! -s "$HOME/.ssh/known_hosts" ]; then
+            echo "::error::Aucune clé d'hôte SSH récupérée sur le port 22. Déploiement SFTP interrompu."
+            exit 1
+          fi
+          chmod 600 "$HOME/.ssh/known_hosts"
+          lftp --env-password -u "$OVH_FTP_USER" <<EOF
           set net:max-retries 2
           set net:timeout 30
           set cmd:fail-exit yes
           set cmd:move-background false
-          open --env-password -u "$OVH_FTP_USER" -p 21 "ftp://${OVH_FTP_HOST}"
+          open --env-password -u "$OVH_FTP_USER" "sftp://${OVH_FTP_HOST}"
           mirror -R --verbose --parallel=4 \
             --exclude-glob .git/ \
             --exclude-glob .git/** \

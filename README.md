@@ -6,7 +6,7 @@ Ce dépôt est privé. Il contient uniquement les fichiers du site destinés au 
 
 ## Mise en ligne automatique
 
-Chaque push sur `main` envoie le site vers le dossier `/www` de l'hébergement OVH (FTPS explicite, port 21). Le même envoi peut être lancé à la main depuis l'onglet Actions : « Deploy to OVH », puis « Run workflow ».
+Chaque push sur `main` envoie le site en SFTP (port 22) vers le dossier `www` du compte d'hébergement OVH, à partir de son dossier personnel. Le même envoi peut être lancé à la main depuis l'onglet Actions : « Deploy to OVH », puis « Run workflow ».
 
 Trois secrets sont nécessaires, dans **Settings > Secrets and variables > Actions** :
 
@@ -16,4 +16,4 @@ Trois secrets sont nécessaires, dans **Settings > Secrets and variables > Actio
 
 Le mot de passe n'est pas dans ce dépôt. Il est passé à lftp par la variable `LFTP_PASSWORD` et n'est jamais affiché dans les journaux.
 
-Rien n'est jamais supprimé sur le serveur. Un fichier retiré du dépôt reste dans `/www` tant qu'il n'est pas effacé à la main.
+Rien n'est jamais supprimé sur le serveur. Un fichier retiré du dépôt reste dans `www` tant qu'il n'est pas effacé à la main.
